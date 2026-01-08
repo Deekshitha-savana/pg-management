@@ -8,7 +8,7 @@ export const addTenant = async (tenant) => {
   await addDoc(tenantCollection, {
     ...tenant,
     createdAt: new Date(),
-    rentStatus: "paid"
+    rentStatus: "unpaid"
   });
 };
 

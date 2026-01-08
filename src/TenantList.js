@@ -22,6 +22,12 @@ function TenantList() {
           <strong>{t.name}</strong> – Room {t.room}, Bed {t.bed}  
           <br />
           Rent: ₹{t.rent} ({t.rentStatus})
+          <br />
+          Floor: {t.floor || 'N/A'}
+          <br />
+          Aadhaar: {t.aadhaar ? ('****' + String(t.aadhaar).slice(-4)) : 'N/A'}
+          <br />
+          Emergency: {t.emergencyContact || 'N/A'}
         </div>
       ))}
     </div>

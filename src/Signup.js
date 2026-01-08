@@ -5,14 +5,28 @@ import { auth } from "./firebase";
 function Signup({ goToLogin, onSignupComplete }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   async function handleSignup(e) {
     e.preventDefault();
+    setError("");
 
-    await createUserWithEmailAndPassword(auth, email, password);
+    if (!email || !password) {
+      setError("Email and password are required");
+      return;
+    }
 
-    // user is already authenticated — go straight to dashboard
-    onSignupComplete();
+    try {
+      setLoading(true);
+      await createUserWithEmailAndPassword(auth, email, password);
+      setLoading(false);
+      // user is already authenticated — go straight to dashboard
+      onSignupComplete();
+    } catch (err) {
+      setLoading(false);
+      setError(err.message || "Failed to create account");
+    }
   }
 
   return (
@@ -25,18 +39,25 @@ function Signup({ goToLogin, onSignupComplete }) {
         <p className="auth-subtitle">Manage rooms, tenants, and rent easily</p>
 
         <form onSubmit={handleSignup}>
+          {error && <div style={{ color: "#dc2626", marginBottom: "10px", fontSize: "14px" }}>❌ {error}</div>}
+          
           <input
+            type="email"
             placeholder="Email"
+            value={email}
             onChange={(e) => setEmail(e.target.value)}
+            required
           />
 
           <input
             placeholder="Password"
             type="password"
+            value={password}
             onChange={(e) => setPassword(e.target.value)}
+            required
           />
 
-          <button>Create Account</button>
+          <button disabled={loading}>{loading ? "Creating..." : "Create Account"}</button>
         </form>
 
         <p className="auth-switch">

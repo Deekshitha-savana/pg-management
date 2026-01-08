@@ -77,9 +77,7 @@ function AddTenant() {
         createdAt: Timestamp.now()
       });
 
-      alert("✅ Tenant added successfully!");
-
-      // 🔄 Reset form
+      // 🔄 CLEAR STATE IMMEDIATELY - before alert
       setTenant({
         name: "",
         phone: "",
@@ -87,6 +85,9 @@ function AddTenant() {
         bed: "",
         rent: ""
       });
+
+      // Show alert AFTER clearing
+      alert("✅ Tenant added successfully!");
     } catch (error) {
       console.error(error);
       alert("❌ Failed to add tenant");
