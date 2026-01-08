@@ -1,0 +1,210 @@
+/* ===============================
+   DESIGN SYSTEM (PROFESSIONAL)
+================================ */
+:root {
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+
+  --primary: #1e40af;
+  --primary-soft: #eff6ff;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  --border-light: #e5e7eb;
+
+  --success: #16a34a;
+  --success-soft: #ecfdf5;
+
+  --warning: #ea580c;
+  --warning-soft: #fff7ed;
+
+  --danger: #dc2626;
+  --danger-soft: #fff1f2;
+}
+
+/* ===============================
+   GLOBAL RESET
+================================ */
+body {
+  margin: 0;
+  font-family: "Inter", "Poppins", system-ui, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+.App {
+  min-height: 100vh;
+}
+
+/* ===============================
+   APP WRAPPER
+================================ */
+.app-wrapper {
+  padding: 20px;
+}
+
+/* ===============================
+   TOP BAR
+================================ */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.app-title {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ===============================
+   LOGOUT BUTTON (SMALL, CLASSY)
+================================ */
+.logout-btn {
+  padding: 3px 8px;          /* 👈 very small */
+  font-size: 11px;
+  line-height: 1;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: auto;               /* 👈 prevents full width */
+}
+
+.logout-btn:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ===============================
+   SECTION DIVIDER
+================================ */
+.section-divider {
+  margin: 30px 0;
+  border: none;
+  border-top: 1px solid var(--border-light);
+}
+
+/* ===============================
+   AUTH (LOGIN / SIGNUP)
+================================ */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #f8fafc, #eef2ff);
+}
+
+.auth-card {
+  background: var(--bg-card);
+  padding: 34px;
+  border-radius: 14px;
+  width: 380px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+.app-logo {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.app-logo span {
+  color: var(--primary);
+}
+
+.auth-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+/* ===============================
+   INPUTS
+================================ */
+.auth-card input,
+form input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  font-size: 14px;
+  outline: none;
+}
+
+.auth-card input:focus,
+form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+}
+
+/* ===============================
+   PRIMARY BUTTONS
+================================ */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e3a8a;
+}
+
+/* ===============================
+   AUTH SWITCH
+================================ */
+.auth-switch {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--text-muted);
+}
+
+.auth-switch button {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ===============================
+   ERROR TEXT
+================================ */
+.error-text {
+  color: var(--danger);
+  font-size: 13px;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .app-wrapper {
+    padding: 16px;
+  }
+
+  .auth-card {
+    width: 90%;
+    padding: 26px;
+  }
+
+  .app-title {
+    font-size: 20px;
+  }
+}

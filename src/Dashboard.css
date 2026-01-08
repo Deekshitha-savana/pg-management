@@ -1,0 +1,216 @@
+/* ===============================
+   SUMMARY CARD COLORS
+================================ */
+.summary-card.total {
+  background: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+}
+
+.summary-card.occupied {
+  background: var(--success-soft);
+  border-left: 4px solid var(--success);
+}
+
+.summary-card.vacant {
+  background: var(--warning-soft);
+  border-left: 4px solid var(--warning);
+}
+
+.summary-card.overdue {
+  background: var(--danger-soft);
+  border-left: 4px solid var(--danger);
+}
+
+/* ===============================
+   DASHBOARD CONTAINER
+================================ */
+.dashboard-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* ===============================
+   DASHBOARD TITLE
+================================ */
+.dashboard-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: var(--text-main);
+}
+
+/* ===============================
+   SUMMARY CARDS
+================================ */
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.summary-card {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border-light);
+}
+
+.summary-card h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.summary-card p {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ===============================
+   TENANTS SECTION
+================================ */
+.tenants-section {
+  margin-top: 40px;
+}
+
+.tenants-section h3 {
+  text-align: center;
+  padding-bottom: 10px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--border-light);
+}
+
+/* ===============================
+   TENANTS GRID (4 PER ROW)
+================================ */
+.tenants-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .tenants-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .tenants-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===============================
+   TENANT CARD
+================================ */
+.tenant-card {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tenant-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+}
+
+/* ===============================
+   TENANT HEADER
+================================ */
+.tenant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.tenant-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ===============================
+   TENANT INFO
+================================ */
+.tenant-info {
+  font-size: 13px;
+  color: var(--text-muted);
+  display: grid;
+  gap: 6px;
+}
+
+/* ===============================
+   TENANT STATES
+================================ */
+.tenant-paid {
+  background: #f0fdf4;
+}
+
+.tenant-unpaid {
+  background: #f8fafc;
+}
+
+.tenant-overdue {
+  background: #fff5f5;
+  border-left: 5px solid var(--danger);
+}
+
+/* ===============================
+   STATUS BADGES
+================================ */
+.rent-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-normal {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.badge-overdue {
+  background: var(--danger);
+  color: white;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 16px;
+  }
+
+  .dashboard-title {
+    font-size: 20px;
+  }
+}
+/* ===============================
+   REMINDER BUTTON
+================================ */
+.reminder-btn {
+  margin-top: 12px;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  cursor: pointer;
+  transition: 0.2s ease;
+  width: auto;
+}
+
+.reminder-btn:hover {
+  background: var(--primary);
+  color: white;
+}
