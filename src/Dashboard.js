@@ -9,6 +9,8 @@ import {
   onSnapshot as onDocSnapshot
 } from "firebase/firestore";
 
+import { updateTenant } from "./services/tenantService";
+
 import "./Dashboard.css";
 
 
@@ -16,6 +18,10 @@ import "./Dashboard.css";
 function Dashboard() {
   const [tenants, setTenants] = useState([]);
   const [totalBeds, setTotalBeds] = useState(0);
+  const [selectedTenant, setSelectedTenant] = useState(null);
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState("cash");
+  const [updatingPayment, setUpdatingPayment] = useState(false);
 
   /* ================================
      🔔 SEND WHATSAPP REMINDER (HTTP)
@@ -66,7 +72,10 @@ function Dashboard() {
         id: doc.id,
         ...doc.data()
       }));
-      setTenants(list);
+
+      // dedupe by id to avoid duplicate tenant entries
+      const unique = Array.from(new Map(list.map((t) => [t.id, t])).values());
+      setTenants(unique);
     });
 
     // Bed config
@@ -89,6 +98,64 @@ function Dashboard() {
   const occupiedBeds = tenants.length;
   const vacantBeds = totalBeds - occupiedBeds;
   const today = new Date();
+
+  // Monthly rent calculations
+  const totalExpectedRent = tenants.reduce(
+    (sum, t) => sum + (Number(t.rent) || 0),
+    0
+  );
+
+  const collectedRent = tenants
+    .filter((t) => t.rentStatus === "paid")
+    .reduce((sum, t) => sum + (Number(t.rent) || 0), 0);
+
+  const pendingRent = totalExpectedRent - collectedRent;
+
+  const currency = new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0
+  });
+
+  const openDetails = (tenant) => {
+    setSelectedTenant(tenant);
+    setPaymentMethod(tenant.paymentMethod || "cash");
+    setIsDetailsOpen(true);
+  };
+
+  const closeDetails = () => {
+    setIsDetailsOpen(false);
+    setSelectedTenant(null);
+  };
+
+  const savePaymentUpdate = async () => {
+    if (!selectedTenant) return;
+    try {
+      setUpdatingPayment(true);
+      await updateTenant(selectedTenant.id, {
+        rentStatus: "paid",
+        paymentMethod,
+        lastPaymentAt: new Date()
+      });
+      setUpdatingPayment(false);
+      closeDetails();
+      alert("✅ Payment recorded");
+    } catch (err) {
+      console.error(err);
+      setUpdatingPayment(false);
+      alert("❌ Failed to update payment");
+    }
+  };
+
+  // Update selectedTenant when tenants list changes to keep data fresh
+  useEffect(() => {
+    if (selectedTenant && isDetailsOpen) {
+      const updated = tenants.find(t => t.id === selectedTenant.id);
+      if (updated) {
+        setSelectedTenant(updated);
+      }
+    }
+  }, [tenants, isDetailsOpen, selectedTenant]);
 
   const overdueCount = tenants.filter((t) => {
     const due = t.dueDate?.toDate();
@@ -156,9 +223,24 @@ function Dashboard() {
           <p>{vacantBeds}</p>
         </div>
 
-        <div className="summary-card overdue">
-          <h4>Overdue</h4>
-          <p>{overdueCount}</p>
+        <div className="summary-card rent-summary">
+          <h4>Monthly Rent Summary</h4>
+          <div className="rent-values">
+            <div className="rent-item">
+              <div className="rent-label">Expected</div>
+              <div className="rent-value">{currency.format(totalExpectedRent)}</div>
+            </div>
+
+            <div className="rent-item">
+              <div className="rent-label">Collected</div>
+              <div className="rent-value collected">{currency.format(collectedRent)}</div>
+            </div>
+
+            <div className="rent-item">
+              <div className="rent-label">Due Amount</div>
+              <div className="rent-value pending">{currency.format(pendingRent)}</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -237,30 +319,82 @@ function Dashboard() {
                 </div>
 
                 {/* Individual reminder */}
-                {t.rentStatus === "unpaid" && (
+                <div className="tenant-actions">
+                  {t.rentStatus === "unpaid" && (
+                    <button
+                      className="reminder-btn"
+                      onClick={async () => {
+                        try {
+                          await sendReminder({
+                            phone: t.phone,
+                            name: t.name
+                          });
+                          alert("✅ WhatsApp reminder sent!");
+                        } catch (err) {
+                          console.error(err);
+                          alert("❌ Failed to send reminder");
+                        }
+                      }}
+                    >
+                      🔔 Send Reminder
+                    </button>
+                  )}
+
                   <button
-                    className="reminder-btn"
-                    onClick={async () => {
-                      try {
-                        await sendReminder({
-                          phone: t.phone,
-                          name: t.name
-                        });
-                        alert("✅ WhatsApp reminder sent!");
-                      } catch (err) {
-                        console.error(err);
-                        alert("❌ Failed to send reminder");
-                      }
-                    }}
+                    className="details-btn"
+                    onClick={() => openDetails(t)}
                   >
-                    🔔 Send Reminder
+                    ℹ️ Details
                   </button>
-                )}
+                </div>
               </div>
             );
           })}
         </div>
       </div>
+
+      {/* Tenant Details Modal */}
+      {isDetailsOpen && selectedTenant && (
+        <div className="modal-overlay" onClick={closeDetails}>
+          <div className="modal" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={closeDetails}>
+              ×
+            </button>
+            <h3>Tenant Details</h3>
+
+            <div className="modal-body">
+              <div><strong>Name:</strong> {selectedTenant.name}</div>
+              <div><strong>Phone:</strong> {selectedTenant.phone}</div>
+              <div><strong>Room · Bed:</strong> Room {selectedTenant.room} · Bed {selectedTenant.bed}</div>
+              <div><strong>Rent:</strong> {currency.format(Number(selectedTenant.rent) || 0)}</div>
+              <div><strong>Due Date:</strong> {selectedTenant.dueDate ? selectedTenant.dueDate.toDate().toDateString() : 'N/A'}</div>
+              <div><strong>Status:</strong> {selectedTenant.rentStatus}</div>
+
+              <hr />
+
+              <div className="payment-form">
+                <label>Payment Method</label>
+                <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
+                  <option value="cash">Cash</option>
+                  <option value="online">Online</option>
+                  <option value="cheque">Cheque</option>
+                </select>
+
+                <div style={{ marginTop: 12 }}>
+                  <button
+                    className="reminder-btn"
+                    onClick={savePaymentUpdate}
+                    disabled={updatingPayment}
+                  >
+                    ✅ Mark Paid
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { collection, addDoc, onSnapshot } from "firebase/firestore";
+import { collection, addDoc, onSnapshot, doc, updateDoc } from "firebase/firestore";
 import { db } from "../firebase";
 
 const tenantCollection = collection(db, "tenants");
@@ -21,4 +21,10 @@ export const listenToTenants = (callback) => {
     }));
     callback(tenants);
   });
+};
+
+// Update tenant fields (e.g., rentStatus, paymentMethod)
+export const updateTenant = async (id, data) => {
+  const ref = doc(db, "tenants", id);
+  await updateDoc(ref, data);
 };

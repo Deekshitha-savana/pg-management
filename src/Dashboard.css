@@ -16,10 +16,6 @@
   border-left: 4px solid var(--warning);
 }
 
-.summary-card.overdue {
-  background: var(--danger-soft);
-  border-left: 4px solid var(--danger);
-}
 
 /* ===============================
    DASHBOARD CONTAINER
@@ -66,6 +62,112 @@
   font-size: 28px;
   font-weight: 700;
   margin: 0;
+}
+
+/* ===============================
+   RENT SUMMARY CARD
+================================= */
+.summary-card.rent-summary {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border-left: 4px solid #0284c7;
+  grid-column: span 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card.rent-summary::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: rgba(2, 132, 199, 0.05);
+  border-radius: 50%;
+}
+
+.summary-card.rent-summary h4 {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0c4a6e;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.rent-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+  align-items: stretch;
+  position: relative;
+  z-index: 1;
+}
+
+.rent-item {
+  flex: 1;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  border: 1px solid rgba(2, 132, 199, 0.2);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.rent-item:last-child {
+  grid-column: 1 / -1;
+  padding: 16px;
+  background: rgba(220, 38, 38, 0.08);
+  border: 2px solid #dc2626;
+  box-shadow: 0 4px 16px rgba(220, 38, 38, 0.12);
+}
+
+.rent-item:last-child:hover {
+  background: rgba(220, 38, 38, 0.12);
+  border-color: #991b1b;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.18);
+}
+
+.rent-item:hover {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(2, 132, 199, 0.4);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+}
+
+.rent-label {
+  font-size: 11px;
+  color: #0c4a6e;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.rent-item:last-child .rent-label {
+  color: #991b1b;
+  font-size: 12px;
+}
+
+.rent-value {
+  font-size: 18px;
+  font-weight: 900;
+  margin-top: 8px;
+  color: #0284c7;
+}
+
+.rent-item:last-child .rent-value {
+  font-size: 24px;
+  color: #dc2626;
+  margin-top: 10px;
+}
+
+.rent-value.collected {
+  color: #15803d;
+}
+
+.rent-value.pending {
+  color: #dc2626;
 }
 
 /* ===============================
@@ -213,4 +315,77 @@
 .reminder-btn:hover {
   background: var(--primary);
   color: white;
+}
+
+/* Tenant actions (buttons row) */
+.tenant-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.details-btn {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+  cursor: pointer;
+}
+
+.details-btn:hover {
+  background: #c7d2fe;
+  color: white;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(2,6,23,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal {
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  width: 420px;
+  max-width: calc(100% - 32px);
+  box-shadow: 0 20px 40px rgba(2,6,23,0.2);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-body {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.payment-form label {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.payment-form select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border-light);
 }
