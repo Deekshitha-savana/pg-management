@@ -22,6 +22,9 @@ function Dashboard() {
   const [isDetailsOpen, setIsDetailsOpen] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("cash");
   const [updatingPayment, setUpdatingPayment] = useState(false);
+  const [selectedTenants, setSelectedTenants] = useState([]);
+  const [bulkPaymentMethod, setBulkPaymentMethod] = useState("cash");
+  const [updatingBulk, setUpdatingBulk] = useState(false);
 
   /* ================================
      🔔 SEND WHATSAPP REMINDER (HTTP)
@@ -145,6 +148,35 @@ function Dashboard() {
       setUpdatingPayment(false);
       alert("❌ Failed to update payment");
     }
+  };
+
+  const bulkMarkPaid = async () => {
+    if (selectedTenants.length === 0) return;
+    try {
+      setUpdatingBulk(true);
+      for (const tenantId of selectedTenants) {
+        await updateTenant(tenantId, {
+          rentStatus: "paid",
+          paymentMethod: bulkPaymentMethod,
+          lastPaymentAt: new Date()
+        });
+      }
+      setUpdatingBulk(false);
+      setSelectedTenants([]);
+      alert(`✅ Payments recorded for ${selectedTenants.length} tenants`);
+    } catch (err) {
+      console.error(err);
+      setUpdatingBulk(false);
+      alert("❌ Failed to update bulk payments");
+    }
+  };
+
+  const handleTenantSelect = (tenantId) => {
+    setSelectedTenants(prev =>
+      prev.includes(tenantId)
+        ? prev.filter(id => id !== tenantId)
+        : [...prev, tenantId]
+    );
   };
 
   // Update selectedTenant when tenants list changes to keep data fresh
@@ -286,6 +318,43 @@ function Dashboard() {
       <div className="tenants-section">
         <h3>Tenants</h3>
 
+        {/* Bulk Mark Paid Section */}
+        {selectedTenants.length > 0 && (
+          <div style={{
+            background: "#f0f9ff",
+            padding: "15px",
+            borderRadius: "10px",
+            marginBottom: "20px",
+            border: "1px solid #0ea5e9"
+          }}>
+            <h4 style={{ margin: "0 0 10px 0" }}>Bulk Mark Paid ({selectedTenants.length} selected)</h4>
+            <label style={{ display: "block", marginBottom: "8px" }}>Payment Method:</label>
+            <select
+              value={bulkPaymentMethod}
+              onChange={(e) => setBulkPaymentMethod(e.target.value)}
+              style={{ marginRight: "10px", padding: "5px" }}
+            >
+              <option value="cash">Cash</option>
+              <option value="online">Online</option>
+              <option value="cheque">Cheque</option>
+            </select>
+            <button
+              onClick={bulkMarkPaid}
+              disabled={updatingBulk}
+              style={{
+                padding: "8px 16px",
+                background: "#059669",
+                color: "#fff",
+                border: "none",
+                borderRadius: "5px",
+                cursor: "pointer"
+              }}
+            >
+              {updatingBulk ? "Updating..." : "✅ Mark Paid"}
+            </button>
+          </div>
+        )}
+
         <div className="tenants-grid">
           {sortedTenants.map((t) => {
             const due = t.dueDate?.toDate();
@@ -357,10 +426,25 @@ function Dashboard() {
       {isDetailsOpen && selectedTenant && (
         <div className="modal-overlay" onClick={closeDetails}>
           <div className="modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={closeDetails}>
-              ×
-            </button>
-            <h3>Tenant Details</h3>
+            <div style={{ position: "relative" }}>
+              <button
+                className="modal-close"
+                onClick={closeDetails}
+                style={{
+                  position: "absolute",
+                  top: "10px",
+                  right: "10px",
+                  background: "none",
+                  border: "none",
+                  fontSize: "24px",
+                  cursor: "pointer",
+                  color: "#666"
+                }}
+              >
+                ×
+              </button>
+              <h3>Tenant Details</h3>
+            </div>
 
             <div className="modal-body">
               <div><strong>Name:</strong> {selectedTenant.name}</div>
