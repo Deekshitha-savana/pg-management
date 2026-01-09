@@ -317,6 +317,7 @@
   color: white;
 }
 
+<<<<<<< HEAD
 /* Tenant actions (buttons row) */
 .tenant-actions {
   display: flex;
@@ -388,4 +389,58 @@
   margin-top: 6px;
   border-radius: 6px;
   border: 1px solid var(--border-light);
+=======
+/* ===============================
+   TENANT ACTIONS
+================================ */
+.tenant-actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.tenant-actions button {
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tenant-actions button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ===============================
+   TENANT DETAILS
+================================ */
+.tenant-details {
+  margin-top: 24px;
+  padding: 18px;
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.tenant-details h3 {
+  margin-bottom: 12px;
+}
+
+.tenant-details p {
+  margin: 6px 0;
+}
+
+.tenant-details label {
+  display: block;
+  margin: 12px 0;
+}
+
+.tenant-details select {
+  margin-left: 8px;
+  padding: 4px;
+>>>>>>> 9e461efd7de66e9f32c8232462b4a33017bb9081
 }

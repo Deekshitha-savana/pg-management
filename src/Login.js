@@ -9,11 +9,15 @@ function Login({ onLogin, goToSignup }) {
 
   async function handleLogin(e) {
     e.preventDefault();
+    if (!email || !password) {
+      setError("Please enter both email and password");
+      return;
+    }
     try {
       await signInWithEmailAndPassword(auth, email, password);
       onLogin();
     } catch (err) {
-      setError("Invalid email or password");
+      setError(err.message);
     }
   }
 
